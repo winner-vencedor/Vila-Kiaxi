@@ -1,4 +1,4 @@
-POST  http://localhost:3000/auth/register
+POST  http://localhost:3333/auth/register
 Content-Type: application/json
 
 
@@ -13,20 +13,21 @@ Content-Type: application/json
 }
 
 ###
-POST  http://localhost:3000/auth/login
+POST  http://localhost:3333/auth/login
 Content-Type: application/json
 
 {
     "email":"winnerwr@gmail.com",
-    "password":"winner2324@£"
+    "password":"winner2324@£",
+    "password_remember":true
 }
 
 ###
-POST  http://localhost:3000/auth/refresh
+POST  http://localhost:3333/auth/refresh
 
 
 ###
-POST  http://localhost:3000/auth/logout
+POST  http://localhost:3333/auth/logout
 
 
 
@@ -43,6 +44,9 @@ POST  http://localhost:3333/auth/reset-password
 Content-Type: application/json
 
 {
-    "token":"ec9c6243148e92c339e7454c32f6c33cdd50bf9918f5600db0fed801fa90dc3805e3e2159da9719c84dfb4d06fc0997bc42254c1b6478e38b73cba18884a1e17",
+    "token":"60ac697b948c402e9b4210437f1b19c2e8f1f6349f67b8eeb70df2e179add319a038408030612b823cd26ea41c92bcc4b8426c91e7787a188a6a3d31d3e4d476",
     "password":"winner2324@£"
 }
+
+###
+GET http://localhost:3333/dashboard/home/home
