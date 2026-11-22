@@ -10,19 +10,27 @@ import { fastifySwagger } from "@fastify/swagger";
 import { fastifySwaggerUi } from "@fastify/swagger-ui";
 import cors from "@fastify/cors";
 import jwt from "./plugins/jwt.ts";
-
-import { resetPassword } from "./routes/auth/reset-password.ts";
-import { forgotPassword } from "./routes/auth/forgot-password.ts";
-import { userLogin } from "./routes/auth/login.ts";
-import { registerUser } from "./routes/auth/register.ts";
-import { userRefreshToken } from "./routes/auth/refresh.ts";
-import { userLogout } from "./routes/auth/logout.ts";
+import fastifyHelmet from "@fastify/helmet";
+import {AppError} from "./shared/errors/app-error.ts"
 import cookie from "./plugins/cookie.ts";
 import type { FastifyRequest, FastifyReply } from "fastify";
+import { createAuthControllers } from "./containers/auth.container.ts";
+import { authRoutes } from "./routes/auth/index.ts";
+import { db } from "./db/index.ts";
+import { ProfileService } from "./services/dashboard/home/profile.service.ts";
+import { ProfileController } from "./controllers/dashboard/home/profile.controller.ts";
+import { profileRepository } from "./repository/dashboard/home/profile.repositorie.ts";
+import { GetProfile } from "./routes/dashboard/home/profile.ts";
+const ProfileRepository = new profileRepository(db)
+const profileService = new ProfileService(ProfileRepository)
+const profileController = new ProfileController(profileService)
+
 
 const server = fastify({
   logger: true,
 }).withTypeProvider<ZodTypeProvider>();
+
+server.register(fastifyHelmet)
 
 server.register(fastifySwagger, {
   openapi: {
@@ -43,18 +51,24 @@ server.register(cors, {
   credentials: true,
 });
 
-server.register(jwt);
 server.register(cookie);
+server.register(jwt);
+
 
 server.setValidatorCompiler(validatorCompiler);
 server.setSerializerCompiler(serializerCompiler);
 
-server.register(registerUser, { prefix: "/auth" });
-server.register(userLogin, { prefix: "/auth" });
-server.register(userRefreshToken, { prefix: "/auth" });
-server.register(userLogout, { prefix: "/auth" });
-server.register(forgotPassword, { prefix: "/auth" });
-server.register(resetPassword, { prefix: "/auth" });
+const controllers = createAuthControllers(server)
+
+server.register(authRoutes, {
+  prefix: "/auth",
+  controllers,
+})
+
+server.register(GetProfile, {
+  prefix: "/dashboard/home",
+  controller: profileController,
+})
 
 server.decorate(
   "authenticated",
@@ -78,5 +92,25 @@ server.decorate(
     }
   },
 );
+
+server.setErrorHandler((error,request,reply)=>{
+  if(error instanceof AppError){
+    return reply.status(error.statusCode).send({message:error.message})
+  }
+
+  request.log.error(error)
+  const statusCode =
+    error instanceof Error &&
+    "statusCode" in error &&
+    typeof error.statusCode === "number"
+      ? error.statusCode
+      : 500
+  const errorMessage =
+    error instanceof Error ? error.message : "Erro interno do servidor"
+
+  return reply.status(statusCode).send({
+    message: statusCode >= 500 ? "Erro interno do servidor" : errorMessage,
+  })
+})
 
 export { server };

@@ -19,13 +19,18 @@ export const registerSchema = z.object({
 });
 
 
+// export const registerResponse=z.object({
+//     name:z.string(),
+//     email:z.string(),
+//     phone:z.string(),
+//     gender:z.enum(["MALE", "FEMALE"]),
+//     terms:z.boolean(),
+//     createdAt:z.date()
+// })
+
 export const registerResponse=z.object({
-    name:z.string(),
-    email:z.string(),
-    phone:z.string(),
-    gender:z.enum(["MALE", "FEMALE"]),
-    terms:z.boolean(),
-    createdAt:z.date()
+  message:z.string()
 })
 
+export type RegisterType = z.infer<typeof registerSchema>;
 

@@ -1,7 +1,6 @@
-
+import {UnauthorizedError} from "../../shared/errors/app-error.ts"
 import type { RefreshTokenRepository } from "../../repository/auth/refresh-token.repository.ts";
-import type {FastifyReply} from "fastify"
-import type {  UserRepository} from "../../repository/auth/user.repository.ts";
+import type { UserRepository } from "../../repository/auth/user.repository.ts";
 import { hasToken } from "../../utils/hash-token.ts";
 import { comparePassword } from "../../utils/password.ts";
 import { generateRefreshToken } from "../../utils/token.ts";
@@ -29,11 +28,11 @@ export class LoginService {
 		this.signAccessToken = signAccessToken;
 	}
 
-	async execute(email: string, password: string) {
+	 async execute(email: string, password: string) {
 		const userRecord = await this.users.findByEmail(email);
 
 		if (!userRecord) {
-			return null;
+			throw new UnauthorizedError("Email ou senha errada");
 		}
 
 		const passwordMatches = await comparePassword(
@@ -42,7 +41,7 @@ export class LoginService {
 		);
 
 		if (!passwordMatches) {
-			return null;
+			throw new UnauthorizedError("Email ou senha errada");
 		}
 
 		const accessToken = this.signAccessToken(

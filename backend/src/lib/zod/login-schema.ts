@@ -17,3 +17,5 @@ export const loginSchemaResponse = z.object({
    createdAt:z.date(),
    updatedAt:z.date()
 });
+
+export type loginType=z.infer< typeof loginSchema >

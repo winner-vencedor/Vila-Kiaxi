@@ -1,53 +1,30 @@
-import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod"
-import { hasToken } from "../../utils/hash-token.ts"
-import { generateRefreshToken } from "../../utils/token.ts"
-import { db } from "../../db/index.ts"
-import { passwordResetToken, user } from "../../db/schema/index.ts"
-import {sendResetPassword} from "../../lib/resendEmail.ts"
-import { eq } from "drizzle-orm"
-import { z } from "zod"
+import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
+import type { ForgotPassword as ForgotPasswordController } from "../../controllers/auth/forgot-password.controller.ts";
+import { z } from "zod";
 
+type ForgotPasswordRouteOptions = {
+  controller: Pick<ForgotPasswordController, "handle">;
+};
 
-export const forgotPassword:FastifyPluginAsyncZod=async (server)=>{
-    server.post("/forgot-password",{
-        schema:{
-            body:z.object({
-                email:z.string().email()
+export const forgotPassword: FastifyPluginAsyncZod<ForgotPasswordRouteOptions> =
+  async (server, { controller }) => {
+    server.post(
+      "/forgot-password",
+      {
+        schema: {
+          body: z.object({
+            email: z.string().email(),
+          }),
+          response: {
+            200: z.object({
+              message: z.string(),
             }),
-            response:{
-                    200:z.object({
-                        message:z.string()
-                    })
-            }
-        }
-    },async (request,reply)=>{
-        const {email}=request.body
-
-
-        const [currentUser]= await db.select().
-        from(user).
-        where(eq(user.email,email))
-        .limit(1)
-
-        if(!currentUser){
-            return reply.status(200).send({message: "Email inexistente"})
-        }
-
-        const token=generateRefreshToken()
-        const tokenHash=hasToken(token)
-
-        await db.insert(passwordResetToken).values({
-            userId:currentUser.id,
-            tokenHash,
-            expiresAt:new Date(
-                Date.now() + 1000 * 60 * 15
-            )
-        }).returning()
-
-
-        await sendResetPassword(currentUser.email,token)
-
-        return reply.status(200).send({message:"Se o email existir, enviaremos instruções para recuperação da senha."})
-
-    })
-}
+            404: z.object({
+              message: z.string(),
+            }),
+          },
+        },
+      },
+      controller.handle,
+    );
+  };
