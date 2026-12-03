@@ -17,8 +17,8 @@ POST  http://localhost:3333/auth/login
 Content-Type: application/json
 
 {
-    "email":"winnerwr@gmail.com",
-    "password":"winner2324@£",
+    "email":"auziraNhanga1@gmail.com",
+    "password":"hellow412007h@",
     "password_remember":true
 }
 
@@ -49,4 +49,14 @@ Content-Type: application/json
 }
 
 ###
-GET http://localhost:3333/dashboard/home/home
+GET http://localhost:3333/dashboard/profile/getProfile
+
+
+###
+PUT http://localhost:3333/dashboard/profile/password-security
+Content-Type: application/json
+
+{
+    "password":"auzira@nhanga",
+    "newPassword":"hellow412007h@"
+}
