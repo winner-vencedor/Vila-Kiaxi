@@ -1,6 +1,6 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import type { loginController as LoginController } from "../../controllers/auth/login.controller.ts";
-import { loginSchema } from "../../lib/zod/login-schema.ts";
+import { loginSchema } from "../../lib/zod/auth/login-schema.ts";
 import { z } from "zod";
 
 type LoginRouteOptions = {

@@ -1,5 +1,5 @@
 import type {FastifyPluginAsyncZod} from "fastify-type-provider-zod"
-import type {ProfileController} from "../../../controllers/dashboard/home/profile.controller.ts"
+import type {ProfileController} from "../../../controllers/dashboard/profile/profile.controller.ts"
 import {z} from "zod"
 
 type ProfileRouteOption={
@@ -7,7 +7,7 @@ type ProfileRouteOption={
 }
 
 export const GetProfile:FastifyPluginAsyncZod<ProfileRouteOption> =async(server,{controller})=>{
-    server.get("/home",{
+    server.get("/getProfile",{
         preHandler:server.authenticated
     },
     controller.getProfile
