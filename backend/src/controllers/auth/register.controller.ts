@@ -1,5 +1,5 @@
 import type {FastifyRequest,FastifyReply} from "fastify"
-import type {RegisterType} from "../../lib/zod/register-schema.ts"
+import type {RegisterType} from "../../lib/zod/auth/register-schema.ts"
 import {UserRegisterService} from "../../services/auth/register.service.ts"
 
 

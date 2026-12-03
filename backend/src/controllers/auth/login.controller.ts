@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from "fastify"
-import type { loginType } from "../../lib/zod/login-schema.ts"
+import type { loginType } from "../../lib/zod/auth/login-schema.ts"
 import type { LoginService } from "../../services/auth/login.service.ts"
 
 export class loginController{
