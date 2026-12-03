@@ -71,6 +71,20 @@
       "when": 1789409016092,
       "tag": "0009_dusty_sage",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796154534573,
+      "tag": "0010_rapid_stingray",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796312283514,
+      "tag": "0011_military_lifeguard",
+      "breakpoints": true
     }
   ]
 }
