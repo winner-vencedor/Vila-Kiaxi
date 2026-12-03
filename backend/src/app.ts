@@ -17,14 +17,18 @@ import type { FastifyRequest, FastifyReply } from "fastify";
 import { createAuthControllers } from "./containers/auth.container.ts";
 import { authRoutes } from "./routes/auth/index.ts";
 import { db } from "./db/index.ts";
-import { ProfileService } from "./services/dashboard/home/profile.service.ts";
-import { ProfileController } from "./controllers/dashboard/home/profile.controller.ts";
-import { profileRepository } from "./repository/dashboard/home/profile.repositorie.ts";
-import { GetProfile } from "./routes/dashboard/home/profile.ts";
+import { ProfileService } from "./services/dashboard/profile/profile.service.ts";
+import { ProfileController } from "./controllers/dashboard/profile/profile.controller.ts";
+import { profileRepository } from "./repository/dashboard/profile/profile.repositorie.ts";
+import {UpdatePasswordService} from "./services/dashboard/profile/updatePassword.service.ts"
+import {UpdatePasswordController} from "./controllers/dashboard/profile/updatePassword.controller.ts"
+import {UpdatePassword} from "./routes/dashboard/profile/updatePasswordProfile.ts"
+import { GetProfile } from "./routes/dashboard/profile/getProfile.ts";
 const ProfileRepository = new profileRepository(db)
 const profileService = new ProfileService(ProfileRepository)
 const profileController = new ProfileController(profileService)
-
+const updatePasswordService= new UpdatePasswordService(ProfileRepository)
+const updatePasswordController= new UpdatePasswordController(updatePasswordService)
 
 const server = fastify({
   logger: true,
@@ -66,8 +70,13 @@ server.register(authRoutes, {
 })
 
 server.register(GetProfile, {
-  prefix: "/dashboard/home",
+  prefix: "/dashboard/profile",
   controller: profileController,
+})
+
+server.register(UpdatePassword, {
+  prefix: "/dashboard/profile",
+  controller: updatePasswordController,
 })
 
 server.decorate(
