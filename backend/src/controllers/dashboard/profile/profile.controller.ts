@@ -1,5 +1,5 @@
 import type{FastifyRequest,FastifyReply} from "fastify"
-import type {ProfileService} from "../../../services/dashboard/home/profile.service.ts"
+import type {ProfileService} from "../../../services/dashboard/profile/profile.service.ts"
 
 export class ProfileController{
     private readonly profileService:ProfileService
