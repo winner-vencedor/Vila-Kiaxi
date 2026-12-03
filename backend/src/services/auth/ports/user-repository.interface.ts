@@ -1,4 +1,4 @@
-import {type UserInsertData,User} from "../../../db/schema/user.ts"
+import type { UserInsertData,User} from "../../../db/schema/user.ts"
 
 
 export interface UserRepositoryInterface{

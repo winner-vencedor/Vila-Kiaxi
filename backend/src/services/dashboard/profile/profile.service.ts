@@ -1,6 +1,6 @@
 import {NotFoundError} from "../../../shared/errors/app-error.ts"
-import type {ProfileResponseDto} from "../../../Dto/dashboard/home/response-profile.dto.ts"
-import type {ProfileRepository} from "../home/ports/profile.interface.ts"
+import type {ProfileResponseDto} from "../../../Dto/dashboard/profile/response-profile.dto.ts"
+import type {ProfileRepository} from "./ports/profile.interface.ts"
 
 export class ProfileService{
     private readonly profileRepository:ProfileRepository

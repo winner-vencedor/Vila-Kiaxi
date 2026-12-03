@@ -1,5 +1,5 @@
 import { hashPassword } from "../../utils/password.ts"
-import type { RegisterType } from "../../lib/zod/register-schema.ts"
+import type { RegisterType } from "../../lib/zod/auth/register-schema.ts"
 import { ConflitError } from "../../shared/errors/app-error.ts"
 import type { UserRepositoryInterface } from "./ports/user-repository.interface.ts"
 
