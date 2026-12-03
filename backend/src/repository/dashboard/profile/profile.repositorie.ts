@@ -1,7 +1,7 @@
 import {eq} from "drizzle-orm"
 import {db} from "../../../db/index.ts"
 import { user } from "../../../db/schema/user.ts"
-import type {ProfileRecord, ProfileRepository} from "../../../services/dashboard/home/ports/profile.interface.ts"
+import type {ProfileRecord, ProfileRepository, UpdatePasswordRecord} from "../../../services/dashboard/profile/ports/profile.interface.ts"
 
 export class profileRepository implements ProfileRepository{
     private readonly database:typeof db
@@ -27,6 +27,24 @@ export class profileRepository implements ProfileRepository{
         ).limit(1)
 
             return profile ?? null
+    }
+
+    async findByPassword(userId:string): Promise< UpdatePasswordRecord | null> {
+       const [users]=  await this.database.select({
+            id:user.id,
+            password:user.password,
+        }).from(user).where(
+            eq(user.id,userId)
+        ).limit(1)
+            return users ?? null
+    }
+
+    async updatePassword(newPasswordHash: string,userId:string): Promise<void> {
+        await this.database.update(user).set({
+            password:newPasswordHash
+        }).where(
+            eq(user.id,userId)
+        )
     }
 
 }
