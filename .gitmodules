@@ -1,0 +1,6 @@
+[submodule "backend"]
+	path = backend
+	url = https://github.com/winner-vencedor/Backend.git
+[submodule "frontend/my-app"]
+	path = frontend/my-app
+	url = https://github.com/winner-vencedor/Frontend.git
